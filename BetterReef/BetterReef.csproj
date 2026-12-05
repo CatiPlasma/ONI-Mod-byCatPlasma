@@ -13,55 +13,49 @@
 
   <ItemGroup>
     <Reference Include="0Harmony">
-      <HintPath>..\Libs\0Harmony.dll</HintPath>
+      <HintPath>..\Libs\Vanilla\0Harmony.dll</HintPath>
     </Reference>
     <Reference Include="Assembly-CSharp">
-      <HintPath>..\Libs\Assembly-CSharp.dll</HintPath>
+      <HintPath>..\Libs\Vanilla\Assembly-CSharp.dll</HintPath>
     </Reference>
     <Reference Include="Assembly-CSharp-firstpass">
-      <HintPath>..\Libs\Assembly-CSharp-firstpass.dll</HintPath>
+      <HintPath>..\Libs\Vanilla\Assembly-CSharp-firstpass.dll</HintPath>
     </Reference>
     <Reference Include="FMODUnity">
-      <HintPath>..\Libs\FMODUnity.dll</HintPath>
+      <HintPath>..\Libs\Vanilla\FMODUnity.dll</HintPath>
     </Reference>
     <Reference Include="MapOverlay">
       <HintPath>..\Libs\OtherMods\MapOverlay.dll</HintPath>
     </Reference>
-    <Reference Include="MovableFeatures">
-      <HintPath>..\Libs\OtherMods\MovableFeatures.dll</HintPath>
-    </Reference>
     <Reference Include="Newtonsoft.Json">
-      <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
-    </Reference>
-    <Reference Include="RonivansLegacy_ChemicalProcessing">
-      <HintPath>..\Libs\OtherMods\RonivansLegacy_ChemicalProcessing.dll</HintPath>
+      <HintPath>..\Libs\Vanilla\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="Unity.TextMeshPro">
-      <HintPath>..\Libs\Unity.TextMeshPro.dll</HintPath>
+      <HintPath>..\Libs\Vanilla\Unity.TextMeshPro.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine">
-      <HintPath>..\Libs\UnityEngine.dll</HintPath>
+      <HintPath>..\Libs\Vanilla\UnityEngine.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.AssetBundleModule">
-      <HintPath>..\Libs\UnityEngine.AssetBundleModule.dll</HintPath>
+      <HintPath>..\Libs\Vanilla\UnityEngine.AssetBundleModule.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.CoreModule">
-      <HintPath>..\Libs\UnityEngine.CoreModule.dll</HintPath>
+      <HintPath>..\Libs\Vanilla\UnityEngine.CoreModule.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.ImageConversionModule">
-      <HintPath>..\Libs\UnityEngine.ImageConversionModule.dll</HintPath>
+      <HintPath>..\Libs\Vanilla\UnityEngine.ImageConversionModule.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.IMGUIModule">
-      <HintPath>..\Libs\UnityEngine.IMGUIModule.dll</HintPath>
+      <HintPath>..\Libs\Vanilla\UnityEngine.IMGUIModule.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.TextRenderingModule">
-      <HintPath>..\Libs\UnityEngine.TextRenderingModule.dll</HintPath>
+      <HintPath>..\Libs\Vanilla\UnityEngine.TextRenderingModule.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.UI">
-      <HintPath>..\Libs\UnityEngine.UI.dll</HintPath>
+      <HintPath>..\Libs\Vanilla\UnityEngine.UI.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.UIModule">
-      <HintPath>..\Libs\UnityEngine.UIModule.dll</HintPath>
+      <HintPath>..\Libs\Vanilla\UnityEngine.UIModule.dll</HintPath>
     </Reference>
   </ItemGroup>
 
