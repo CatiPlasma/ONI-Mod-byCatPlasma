@@ -1,7 +1,6 @@
 ﻿#region
 
 using System;
-using System.Reflection;
 using System.Threading;
 
 #endregion
@@ -12,7 +11,7 @@ namespace CatUtilLib
     {
         public static void Info(string msg)
         {
-            Console.WriteLine($"{CurrentTIme()} [INFO] [{ModName}]: {msg}");
+            Console.WriteLine($"{CurrentTIme()} [INFO] [{CatUtils.ModName}]: {msg}");
         }
 
         public static void Info(params ReadOnlySpan<string> msg)
@@ -23,8 +22,8 @@ namespace CatUtilLib
 
         public static void Debug(string msg)
         {
-            if (CatUtils.isDebug)
-                Console.WriteLine($"{CurrentTIme()} [DEBUG] [{ModName}]: {msg}");
+            if (CatUtils.IsDebug)
+                Console.WriteLine($"{CurrentTIme()} [DEBUG] [{CatUtils.ModName}]: {msg}");
         }
 
         public static void Debug(params ReadOnlySpan<string> msg)
@@ -35,7 +34,7 @@ namespace CatUtilLib
 
         public static void Warn(string msg)
         {
-            Console.Write($"{CurrentTIme()} [WARN] [{ModName}]: {msg}");
+            Console.Write($"{CurrentTIme()} [WARN] [{CatUtils.ModName}]: {msg}");
         }
 
         public static void Warn(params ReadOnlySpan<string> msg)
@@ -46,7 +45,7 @@ namespace CatUtilLib
 
         public static void Error(string msg)
         {
-            Console.Write($"{CurrentTIme()} [ERROR] [{ModName}]: {msg}");
+            Console.Write($"{CurrentTIme()} [ERROR] [{CatUtils.ModName}]: {msg}");
         }
 
         public static void Error(params ReadOnlySpan<string> msg)
@@ -77,9 +76,5 @@ namespace CatUtilLib
             foreach (string id in world.Biomes)
                 Debug($"BiomeId: {id}");
         }
-
-        private static readonly string ModName = Assembly.GetExecutingAssembly().GetName().Name[
-            ..^8
-        ];
     }
 }

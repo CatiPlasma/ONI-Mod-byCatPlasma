@@ -24,7 +24,7 @@ namespace CatUtilLib
             if (!Directory.Exists(transPath))
                 Directory.CreateDirectory(transPath);
             Localization.RegisterForTranslation(root);
-            if (CatUtils.isDebug)
+            if (CatUtils.IsDebug)
                 Localization.GenerateStringsTemplate(root, transPath);
             if (File.Exists(poPath))
                 Localization.OverloadStrings(Localization.LoadStringsFile(poPath, false));

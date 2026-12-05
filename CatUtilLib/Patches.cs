@@ -22,4 +22,8 @@ public class Patches
             LocalizationUtil.RegisterLocalization(type);
         }
     }
+
+    [HarmonyPatch(typeof(Game), nameof(Game.OnDestroy))]
+    [HarmonyPostfix]
+    public static void ClearCachedTags() => CatTagBuilder.CachedTags.Clear();
 }
