@@ -180,44 +180,19 @@ internal class BladeMaterialSelectSideScreen : SideScreenContent
     [
         STRINGS.UI.BUILDINGSELECTORS.REEF_GENERATOR.HUB,
         STRINGS.UI.BUILDINGSELECTORS.REEF_GENERATOR.BLADE,
-        STRINGS.UI.BUILDINGSELECTORS.REEF_GENERATOR.CASING,
+        STRINGS.UI.BUILDINGSELECTORS.REEF_GENERATOR.WINDING,
     ];
-    private static readonly Dictionary<Section, (Tag tag, float mass)> MaterialMass = new(3)
-    {
-        {
-            Section.Hub,
-            (TagManager.Create(string.Join('&', GameTags.Metal, GameTags.RefinedMetal)), 50f)
-        },
-        {
-            Section.Blade,
-            (TagManager.Create(string.Join('&', GameTags.Ore, GameTags.Metal)), 100f)
-        },
-        {
-            Section.Casing,
-            (
-                TagManager.Create(
-                    string.Join(
-                        '&',
-                        GameTags.Ore,
-                        GameTags.Metal,
-                        GameTags.RefinedMetal,
-                        GameTags.Plastic
-                    )
-                ),
-                50f
-            )
-        },
-    };
-    internal static MaterialSelectionPanel? CachedSelectionPanel;
+    internal static readonly Dictionary<Section, (Tag tag, float mass)> MaterialMass = new(3);
 
-    private enum Section
+    internal enum Section
     {
         Hub,
         Blade,
-        Casing,
+        Winding,
     }
 
     private ReefGeneratorModifier? modifier;
+    private KButton? installButton;
 
     private readonly Dictionary<Section, GameObject> tabLabels = new(3);
     private readonly Dictionary<Section, MultiToggle> headerToggles = new(3);
@@ -249,9 +224,9 @@ internal class BladeMaterialSelectSideScreen : SideScreenContent
         base.SetTarget(target);
         modifier = target.GetComponent<ReefGeneratorModifier>();
 
-        pendingTags[Section.Hub] = SimHashes.Steel.CreateTag();
-        pendingTags[Section.Blade] = SimHashes.Steel.CreateTag();
-        pendingTags[Section.Casing] = SimHashes.Steel.CreateTag();
+        pendingTags[Section.Hub] = null;
+        pendingTags[Section.Blade] = null;
+        pendingTags[Section.Winding] = null;
 
         foreach (Section section in Enum.GetValues(typeof(Section)))
         {
@@ -334,6 +309,7 @@ internal class BladeMaterialSelectSideScreen : SideScreenContent
                 new PPanel($"Body{section.ToString()}")
                 {
                     Direction = PanelDirection.Vertical,
+                    Alignment = TextAnchor.UpperLeft,
                     FlexSize = Vector2.right,
                 }.AddOnRealize(go =>
                 {
@@ -383,6 +359,34 @@ internal class BladeMaterialSelectSideScreen : SideScreenContent
                     layoutElement.flexibleWidth = 1f;
                 })
             )
+            .AddChild(
+                new PPanel("ReconstructButton")
+                {
+                    FlexSize = Vector2.right,
+                    Margin = new(6, 4, 6, 6),
+                }.AddOnRealize(host =>
+                {
+                    GameObject? vanillaButton = CatUIUtils.GetRebuildStyleButton();
+                    if (vanillaButton == null)
+                        return;
+
+                    GameObject button = Util.KInstantiateUI(vanillaButton, host, true);
+                    button.name = "BladeReconstructButton";
+
+                    installButton = button.GetComponent<KButton>();
+                    installButton.ClearOnClick();
+                    //TODO: kButton.onClick +=
+                    installButton.isInteractable = false;
+
+                    button
+                        .GetComponentInChildren<LocText>(true)
+                        ?.SetText(STRINGS.UI.BUILDINGSELECTORS.REEF_GENERATOR.FST_RECON);
+
+                    LayoutElement layout = button.AddOrGet<LayoutElement>();
+                    layout.minHeight = layout.preferredHeight = 32f;
+                    layout.flexibleWidth = 1f;
+                })
+            )
             .AddTo(gameObject);
 
         foreach (GameObject tabBody in tabBodies.Values)
@@ -412,8 +416,6 @@ internal class BladeMaterialSelectSideScreen : SideScreenContent
             );
             selector.selectorIndex = (int)section;
             selector.Headerbar.SetActive(false);
-            if (selector.ScrollRect != null)
-                CatUIUtils.FixPScrollDrag(selector.ScrollRect.gameObject);
             selector.selectMaterialActions += () =>
             {
                 pendingTags[section] = selector.CurrentSelectedElement;
@@ -432,6 +434,32 @@ internal class BladeMaterialSelectSideScreen : SideScreenContent
         selector.ConfigureScreen(new Recipe.Ingredient(materialTag, mass), null);
         selector.ToggleShowDescriptorsPanel(true);
 
+        foreach (KeyValuePair<Tag, KToggle> elementToggle in selector.ElementToggles)
+        {
+            Tag element = elementToggle.Key;
+            KToggle toggle = elementToggle.Value;
+            bool resetting = false;
+
+            toggle.onValueChanged += isOn =>
+            {
+                if (
+                    !isOn
+                    || resetting
+                    || DebugHandler.InstantBuildMode
+                    || Game.Instance.SandboxModeActive
+                    || MaterialSelector.AllowInsufficientMaterialBuild()
+                    || ClusterManager.Instance.activeWorld.worldInventory.GetAmount(element, true)
+                        > mass
+                )
+                    return;
+
+                resetting = true;
+                toggle.isOn = false;
+                resetting = false;
+                selector.RefreshToggleContents();
+            };
+        }
+
         if (
             pendingTags.TryGetValue(section, out Tag curTag)
             && curTag != Tag.Invalid
@@ -445,11 +473,13 @@ internal class BladeMaterialSelectSideScreen : SideScreenContent
         if (!tabLabels.TryGetValue(section, out GameObject tabLabel))
             return;
         pendingTags.TryGetValue(section, out Tag cur);
-        if (cur == Tag.Invalid || cur == null)
-            return;
         tabLabel
             .GetComponentInChildren<LocText>(true)
-            .SetText($"{TabNames[(int)section]} · {cur.ProperName()}");
+            .SetText(
+                $"{TabNames[(int)section]} · {(cur == Tag.Invalid || cur == null
+                    ? STRINGS.UI.BUILDINGSELECTORS.REEF_GENERATOR.NONE
+                    : cur.ProperName())}"
+            );
     }
 }
 

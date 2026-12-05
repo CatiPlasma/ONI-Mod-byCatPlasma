@@ -1,6 +1,7 @@
 ﻿#region
 
 extern alias PLib;
+using CatUtilLib;
 using Database;
 using HarmonyLib;
 using PLib::PeterHan.PLib.UI;
@@ -16,7 +17,55 @@ public static class Patches
     [HarmonyPatch]
     public static class UniversalPatches
     {
-        [HarmonyPatch(typeof(Game), "OnDestroy")]
+        [HarmonyPatch(typeof(Game), "OnSpawn")]
+        [HarmonyPostfix]
+        public static void UpdateTags(Game __instance)
+        {
+            __instance.OnSpawnComplete += () =>
+            {
+                BladeMaterialSelectSideScreen.MaterialMass.Clear();
+                BladeMaterialSelectSideScreen.MaterialMass.Add(
+                    BladeMaterialSelectSideScreen.Section.Hub,
+                    (
+                        new CatTagBuilder(nameof(BladeMaterialSelectSideScreen.Section.Hub))
+                            .SetName(STRINGS.MISC.TAG.HUB)
+                            .Include(GameTags.Metal, GameTags.RefinedMetal)
+                            .Exclude("ChemicalProcessing_RandomSand")
+                            .ToTag(true),
+                        50f
+                    )
+                );
+                BladeMaterialSelectSideScreen.MaterialMass.Add(
+                    BladeMaterialSelectSideScreen.Section.Blade,
+                    (
+                        new CatTagBuilder(nameof(BladeMaterialSelectSideScreen.Section.Blade))
+                            .SetName(STRINGS.MISC.TAG.BLADE)
+                            .Include(GameTags.Ore, GameTags.Metal)
+                            .Exclude("ChemicalProcessing_RandomSand")
+                            .ToTag(true),
+                        100f
+                    )
+                );
+                BladeMaterialSelectSideScreen.MaterialMass.Add(
+                    BladeMaterialSelectSideScreen.Section.Winding,
+                    (
+                        new CatTagBuilder(nameof(BladeMaterialSelectSideScreen.Section.Winding))
+                            .SetName(STRINGS.MISC.TAG.WINDING)
+                            .Include(
+                                GameTags.Ore,
+                                GameTags.Metal,
+                                GameTags.RefinedMetal,
+                                GameTags.Plastic
+                            )
+                            .Exclude("ChemicalProcessing_RandomSand")
+                            .ToTag(true),
+                        50f
+                    )
+                );
+            };
+        }
+
+        [HarmonyPatch(typeof(Game), nameof(Game.OnDestroy))]
         [HarmonyPostfix]
         public static void ClearDataAfterGameDestroy()
         {

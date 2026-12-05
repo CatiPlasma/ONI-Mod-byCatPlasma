@@ -219,12 +219,17 @@ public static class STRINGS
         {
             public static class REEF_GENERATOR
             {
+                public static LocString EFFECT_TITLE = "效果预览";
+
                 public static LocString TITLE = "涡轮部件";
                 public static LocString HUB = "转子";
                 public static LocString BLADE = "扇叶";
-                public static LocString CASING = "外壳";
+                public static LocString WINDING = "线圈";
 
-                public static LocString EFFECT_TITLE = "效果预览";
+                public static LocString NONE = "无";
+
+                public static LocString FST_RECON = "安装涡轮";
+                public static LocString RECON = "更换涡轮材料";
             }
         }
     }
@@ -289,6 +294,13 @@ public static class STRINGS
                     "疏通后恢复运作"
                 );
             }
+        }
+
+        public static class TAG
+        {
+            public static LocString HUB = "转子材料";
+            public static LocString BLADE = "扇叶材料";
+            public static LocString WINDING = "线圈材料";
         }
     }
 
