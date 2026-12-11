@@ -1,0 +1,16 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageFloatingVersionsEnabled>true</CentralPackageFloatingVersionsEnabled>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageVersion Include="ILRepack.Lib.MSBuild.Task" Version="*" />
+    <PackageVersion Include="PLib" Version="*" />
+    <PackageVersion Include="Polyfill" Version="*" />
+    <PackageVersion Include="CSharpier.MsBuild" Version="*" />
+
+    <PackageVersion Include="ArrayDeconstructors.Source" Version="*" />
+    <PackageVersion Include="System.Collections.Immutable" Version="*" />
+  </ItemGroup>
+</Project>

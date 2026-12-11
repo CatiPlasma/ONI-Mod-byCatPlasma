@@ -1,8 +1,20 @@
 ﻿<Project>
-  <Target Name="PreBuildSetup">
-    <MakeDir
-      Directories="$(SolutionDir)$(TargetName)\Release"
-      Condition="!Exists('$(SolutionDir)$(TargetName)\Release')"
+  <Target Name="ILRepack" AfterTargets="Build">
+    <ILRepack
+      LibraryPath="$(SolutionDir)Libs"
+      OutputFile="$(TargetDir)$(TargetName)Repacked.dll"
+      InputAssemblies="@(InputAssemblies)"
+    />
+  </Target>
+
+  <Target
+    Name="CreateReleaseFolder"
+    AfterTargets="ILRepack"
+    Condition="'$(IsLib)' == 'false' And '$(Cooperation)' == 'false'"
+  >
+    <Copy
+      SourceFiles="$(TargetDir)$(TargetName)Repacked.dll"
+      DestinationFolder="$(SolutionDir)$(TargetName)\Release"
     />
 
     <WriteLinesToFile
@@ -25,25 +37,12 @@
       Command="mklink /J &quot;$(DevModDir)\$(TargetName)&quot; &quot;$(SolutionDir)$(TargetName)\Release&quot;"
       Condition="!Exists('$(DevModDir)\$(TargetName)')"
     />
-
-    <!--    <Exec Command="jb cleanupcode &#45;&#45;profile='CSharpierCopilot' ONI-Mod-byCatPlasma.sln" />-->
-  </Target>
-
-  <Target Name="ILRepack" DependsOnTargets="PreBuildSetup">
-    <!--        <Exec Command="&quot;$(ILRepack)&quot; /lib:&quot;$(SolutionDir)Libs&quot; /out:&quot;$(SolutionDir)$(TargetName)\Release\$(TargetName)Repacked.dll&quot; &quot;$(TargetDir)$(TargetName).dll&quot; &quot;$(TargetDir)CatUtilLib.dll&quot;" />-->
-
-    <ILRepack
-      LibraryPath="$(SolutionDir)Libs"
-      OutputFile="$(SolutionDir)$(TargetName)\Release\$(TargetName)Repacked.dll"
-      InputAssemblies="@(InputAssemblies)"
-    />
   </Target>
 
   <Target
     Name="UdateVersion"
-    AfterTargets="Build"
-    DependsOnTargets="ILRepack"
-    Condition="'$(IsLib)' == 'false'"
+    AfterTargets="CreateReleaseFolder"
+    Condition="'$(IsLib)' == 'false' And '$(Cooperation)' == 'false'"
   >
     <Exec Command="&quot;$(Yq)&quot; -i &quot;.version=\&quot;$(Today)\&quot;&quot; &quot;$(SolutionDir)$(TargetName)\Release\mod_info.yaml&quot;" />
   </Target>
