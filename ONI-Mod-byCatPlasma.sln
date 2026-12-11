@@ -6,7 +6,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CatUtilLib", "CatUtilLib\Ca
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BetterReef", "BetterReef\BetterReef.csproj", "{B7CD091B-5254-4E2F-9371-9979252BF836}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RealmIncluded", "RealmIncluded\RealmIncluded.csproj", "{61800A6E-B321-4EB4-AF89-0ABD4C32FDF6}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RealmsIncluded", "RealmsIncluded\RealmsIncluded.csproj", "{61800A6E-B321-4EB4-AF89-0ABD4C32FDF6}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

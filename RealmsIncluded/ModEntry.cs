@@ -6,7 +6,7 @@ using KMod;
 
 #endregion
 
-namespace RealmIncluded;
+namespace RealmsIncluded;
 
 public class ModEntry : UserMod2
 {
