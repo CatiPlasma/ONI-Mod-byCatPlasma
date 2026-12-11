@@ -1,5 +1,6 @@
 ﻿#region
 
+using System;
 using TMPro;
 using UnityEngine;
 
@@ -7,8 +8,62 @@ using UnityEngine;
 
 namespace CatUtilLib;
 
-public static class AnimUtils
+public static class CatAnimUtils
 {
+    public static void TintParts(
+        KBatchedAnimController controller,
+        Element element,
+        params ReadOnlySpan<string> partNames
+    )
+    {
+        if (element?.substance == null)
+            return;
+
+        Color.RGBToHSV(element.substance.colour, out float h, out float s, out float v);
+        s = Mathf.Clamp01(s * 2.5f);
+        v = Mathf.Lerp(0.4f, 0.95f, element.hardness / 255f);
+
+        Color c = Color.HSVToRGB(h, s, v);
+        c.a = 1f;
+        c = Color.Lerp(c, Color.white, 0.15f);
+
+        foreach (string partName in partNames)
+        {
+            foreach (string name in partName.Split('&'))
+            {
+                controller.SetSymbolVisiblity(name, true);
+                controller.SetSymbolTint(name, c);
+                controller.SetSymbolVisiblity($"fg_{name}", true);
+                controller.SetSymbolTint($"fg_{name}", c);
+            }
+        }
+    }
+
+    public static void TintParts(
+        KBatchedAnimController controller,
+        Tag tag,
+        params ReadOnlySpan<string> partNames
+    )
+    {
+        if (tag.IsValid)
+            TintParts(controller, ElementLoader.FindElementByTag(tag), partNames);
+    }
+
+    public static void TintPartsTransparent(
+        KBatchedAnimController controller,
+        params ReadOnlySpan<string> partNames
+    )
+    {
+        foreach (string partName in partNames)
+        {
+            foreach (string name in partName.Split('&'))
+            {
+                controller.SetSymbolVisiblity(name, false);
+                controller.SetSymbolVisiblity($"fg_{name}", false);
+            }
+        }
+    }
+
     public class CatTMPSpriteBuilder : TMP_Sprite
     {
         public CatTMPSpriteBuilder SetName(string name)
