@@ -3,3 +3,26 @@ obj/
 /packages/
 riderModule.iml
 /_ReSharper.Caches/
+
+# ── IDE ──────────────────────────────────────────────────────────
+.vs/
+*.sln.DotSettings.user
+# Rider workspace（个人状态）；其余 .idea 文件可保留共享配置
+.idea/.idea.ONI-Mod-byCatPlasma/.idea/workspace.xml
+
+# ── Claude 本地设置 ───────────────────────────────────────────────
+.claude/
+
+# ── 游戏 / 第三方 DLL（本地引用，不入仓库） ─────────────────────────
+Libs/*.dll
+Libs/OtherMods/
+
+# ── ILRepack 构建产物 ─────────────────────────────────────────────
+*Repacked.dll
+*Repacked.pdb
+
+# ── 其他构建 / 运行产物 ───────────────────────────────────────────
+output/
+AgentWork/
+SimDLLReverse/
+Tests/
